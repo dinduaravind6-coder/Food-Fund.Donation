@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  /* Food-Fund Donation Reference Color Palette */
+  --color-primary-green: #0F62FE;
+  --color-dark-green: #0A4EC4;
+  --color-light-green: #ECF4FF;
+  --color-on-primary-container: #0B2545;
+
+  --color-secondary-orange: #F42E79;
+  --color-secondary-deep: #D11D64;
+  --color-light-orange: #FFF0F6;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #881349;
+
+  --color-surface: #F0F7FF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #ECF4FF;
+  --color-on-surface: #0B2545;
+  --color-on-surface-muted: #28466E;
+  --color-primary-text: #0B2545;
+  --color-secondary-text: #4A6587;
+  --color-border: #D6E4F5;
+
+  --color-error: #EF4444;
+  --color-error-container: #FEF2F2;
+  --color-on-error-container: #7F1D1D;
+
+  /* Typography (2 font families per design constitution) */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-on-surface);
+    background-color: var(--color-surface);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(65% 42% at 96% 0%, rgba(124, 196, 250, 0.24) 0%, rgba(240, 247, 255, 0) 68%),
+      radial-gradient(55% 38% at 4% 100%, rgba(124, 196, 250, 0.22) 0%, rgba(240, 247, 255, 0) 68%);
+    background-attachment: fixed;
+    color: var(--color-on-surface);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Subtle focus ring accessibility */
+  :focus-visible {
+    outline: 2px solid #0F62FE;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Restrained Compositor-Only Motion ---------- */
+@keyframes ff-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ff-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ff-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ff-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ff-page-enter {
+  animation: ff-fade-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ff-reveal {
+  animation: ff-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ff-reveal-1 {
+  animation: ff-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.ff-reveal-2 {
+  animation: ff-fade-up 440ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.ff-reveal-3 {
+  animation: ff-fade-up 460ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.ff-reveal-4 {
+  animation: ff-fade-up 480ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.ff-modal-enter {
+  animation: ff-modal-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ff-progress-fill {
+  transform-origin: left center;
+  animation: ff-progress-grow 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ff-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ff-card:hover {
+  transform: translateY(-2px);
+  border-color: #8FC0FA;
+  box-shadow: 0 12px 28px -14px rgba(11, 37, 69, 0.14);
+}
+
+.ff-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ff-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ff-nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ff-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ff-nav-link:hover::after,
+.ff-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}

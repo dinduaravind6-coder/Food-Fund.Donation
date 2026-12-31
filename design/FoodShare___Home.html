@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodShare — Connecting Communities. Eliminating Waste. Funding Hope.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head><body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Public Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-18 py-3.5 flex items-center justify-between gap-gutter-md">
+        <a href="Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+          <a href="Home.html" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="#mission" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="../donate-food/DonateFood.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Food Donation</a>
+          <a href="../fund-dashboard/MedicalFundDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-secondary-container transition-colors duration-state-change" data-design-text-token="label-lg">Fund Donation</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">How It Works</a>
+          <a href="#footer" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-gutter-sm">
+          <a id="homeAdminVerifyBtn" hidden href="../admin-verification/AdminMedicalVerification.html" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Verify Fund Request</a>
+          <a id="homeLoginBtn" href="../auth/Login.html" class="px-4 py-2 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">Login</a>
+          <a id="homeRegisterBtn" href="../auth/Login.html" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-lg">Register</a>
+        </div>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border bg-white text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" hidden class="lg:hidden border-t border-border bg-white px-gutter-md py-4 flex flex-col gap-gutter-sm">
+        <a href="Home.html" class="py-2 font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+        <a href="#mission" class="py-2 font-label text-label-lg text-primary-text" data-design-text-token="label-lg">About Us</a>
+        <a href="../donate-food/DonateFood.html" class="py-2 font-label text-label-lg text-primary-text" data-design-text-token="label-lg">Food Donation</a>
+        <a href="../fund-dashboard/MedicalFundDashboard.html" class="py-2 font-label text-label-lg text-primary-text" data-design-text-token="label-lg">Fund Donation</a>
+        <a href="#how-it-works" class="py-2 font-label text-label-lg text-primary-text" data-design-text-token="label-lg">How It Works</a>
+        <a id="mobileAdminVerifyBtn" hidden href="../admin-verification/AdminMedicalVerification.html" class="py-2 font-label text-label-lg text-on-secondary-container" data-design-text-token="label-lg">Verify Fund Request</a>
+        <div class="pt-2 border-t border-border flex gap-gutter-sm">
+          <a href="../auth/Login.html" class="flex-1 text-center px-4 py-2 rounded border border-border font-label text-label-lg text-primary-text" data-design-text-token="label-lg">Login</a>
+          <a href="../auth/Login.html" class="flex-1 text-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="mission" class="bg-white border-b border-border py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-border bg-surface shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC9J7qBLEaNLgO7PPeOp4qT-t_MvuMLEIEH2HTIabxpNKazDf09kvj5PTBrzU-66ZHG8vO4MB1KuJYNHHeyWGhckgFPzv5WwoqphvhbEQQmAGjQDdzfbXDFFwXboSv3VZt-8repR4Aybz8XxfxrH_jjs-jYf67bll65Ww0wpeVtZDouRcALdVxVNb1TFcI8iCRlTphfrp5X7GZuinwkBjOO233B6i9hVOt9EBeS9_Vt1RS7AOg" alt="FoodShare connecting food donors, NGOs, medical patients, and financial donors" class="w-full h-auto object-cover" data-stitch-original-src="cf23dc8004eb2b89===../../images/hero_foodshare.jpg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <!-- Food Module Card -->
+            <div class="bg-light-green border border-primary/20 rounded-lg p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+                </div>
+                <div class="flex-1">
+                  <h2 class="font-headline text-headline-md text-on-primary-container" data-design-text-token="headline-md">Food Module</h2>
+                  <p class="font-body text-body-md text-on-primary-container mt-1 text-pretty" data-design-text-token="body-md">
+                    Connects donors with verified NGOs and orphanages to rescue surplus food with live expiry tracking and pickup mapping.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <a href="../donate-food/DonateFood.html" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-lg">Donate Excess Food</a>
+                <a href="../ngo-available-food/AvailableFoodDonations.html" class="px-5 py-2.5 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface transition-colors duration-state-change" data-design-text-token="label-lg">Browse Food Module</a>
+              </div>
+            </div>
+
+            <!-- Fund Module Card -->
+            <div class="bg-light-orange border border-secondary/30 rounded-lg p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_2</span>
+                </div>
+                <div class="flex-1">
+                  <h2 class="font-headline text-headline-md text-on-secondary-container" data-design-text-token="headline-md">Fund Module</h2>
+                  <p class="font-body text-body-md text-on-secondary-container mt-1 text-pretty" data-design-text-token="body-md">
+                    Connects financially needy medical patients with contributors through administrator-verified cases and direct UPI QR transfers.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <a href="../fund-dashboard/MedicalFundDashboard.html" class="px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-white transition-colors duration-state-change" data-design-text-token="label-lg">View Verified Cases</a>
+                <a href="../request-fund/RequestFund.html" class="px-5 py-2.5 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface transition-colors duration-state-change" data-design-text-token="label-lg">Request Medical Aid</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Statistics -->
+      <section class="py-12 bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-border rounded-md p-6 shadow-sm flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Food Donations</p>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">3,420</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-green text-dark-green flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-border rounded-md p-6 shadow-sm flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Meals Distributed</p>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">1,28,450</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-green text-dark-green flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-border rounded-md p-6 shadow-sm flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Medical Cases Supported</p>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">412</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-orange text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-border rounded-md p-6 shadow-sm flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Funds Contributed</p>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">₹84,60,000</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-orange text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">currency_rupee</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How Both Workflows Work -->
+      <section id="how-it-works" class="py-12 lg:py-16 bg-white border-b border-border">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-10">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text" data-design-text-token="headline-lg">How FoodShare Works</h2>
+              <p class="font-body text-body-md text-on-surface-muted mt-2" data-design-text-token="body-md">Two clear pipelines designed for speed on food rescue and rigor on medical funding.</p>
+            </div>
+            <div class="inline-flex rounded bg-white border border-border p-1">
+              <button id="tabFoodBtn" type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Food Donation Flow</button>
+              <button id="tabFundBtn" type="button" class="px-4 py-2 rounded bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-md">Fund Donation Flow</button>
+            </div>
+          </div>
+
+          <div id="panelFoodFlow" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 1</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Log Excess Food</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Donor enters food category, quantity, preparation time, and expiry window.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 2</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Pin Pickup Location</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">FoodShare maps geodata so nearby NGOs can calculate distance and travel time.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 3</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">NGO Requests Pickup</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Verified orphanages and NGOs claim available food and coordinate collection.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 4</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Collect &amp; Distribute</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Food is collected before expiry and distributed safely to local communities.</p>
+            </div>
+          </div>
+
+          <div id="panelFundFlow" hidden class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Step 1</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Submit Medical Request</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Applicant provides diagnosis, hospital estimate, and medical certificate.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Step 2</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Admin Verification</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Administrators inspect uploaded documents and QR details before approval.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Step 3</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Public Dashboard</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Only approved cases appear on the financial donor dashboard with progress bars.</p>
+            </div>
+            <div class="bg-white border border-border rounded-md p-6 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Step 4</span>
+              <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Direct QR Donation</h3>
+              <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Donors scan the verified UPI QR code and submit their transaction reference.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Food & Verified Medical Cases -->
+      <section class="py-12 lg:py-16 bg-white border-b border-border">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <!-- Featured Food Donations -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Featured Food Donations</h2>
+              <a href="../ngo-available-food/AvailableFoodDonations.html" class="font-label text-label-lg text-primary hover:text-dark-green" data-design-text-token="label-lg">View all</a>
+            </div>
+            <article class="bg-surface border border-border rounded-md overflow-hidden flex flex-col sm:flex-row">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC63_DS0N96Amrvpzuf_5nrTrsYk7p0RD4I_DbU3rCYxipwKdfkqp0KOno085omtQeEyzb25tCd-ZhRodowfgu56FQOjosPxEVuLRvyFfxD2FHPMgBFrhqdIyD9KpwYXH8Eqm5_fB9Ijd72w_QfZYdG1qxQ3xWa0d3aWcBS30UJwabjllDLbrLr03qE0vo4BKrz_qu2t88sU6wkl_xm2OdHhkw4dGlI53W4ChFqJ1FbosSjq3siJ3iHHw" alt="Freshly prepared vegetarian pulao and dal" class="w-full sm:w-44 h-44 sm:h-auto object-cover shrink-0" data-stitch-original-src="7e71d94150900482===../../images/food_cooked_meals.jpg">
+              <div class="p-5 flex flex-col justify-between gap-gutter-sm flex-1">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Cooked Meals</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Expires 22:00</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-primary-text mt-2" data-design-text-token="title-md">Veg Pulao, Dal Tadka &amp; Rotis (80 Meals)</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Indiranagar, Bengaluru • 2.4 km away</p>
+                </div>
+                <a href="../ngo-available-food/AvailableFoodDonations.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-md">Request Collection</a>
+              </div>
+            </article>
+            <article class="bg-surface border border-border rounded-md overflow-hidden flex flex-col sm:flex-row">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3dJKeIOa6Hh9zlLYVFzovwMlJQnmrH_dEHpJWU1TpVFp8zzBXOM-qNA_oq8ihBUbIu_L6ZO-E3hOfn4LRjDgIo-LRyVhIcYbYQPd42tY5_4-hfTPytKoF0Ja8dHl8ClloIv957-PIWYnt4wxbsY-sS_ZJFvng8yE4EZBdnLubvG7GLQLIXgCxf8QQk4HvXpEglSeqJF-ZAOr6P6NnXQRyqdMLCHz68Xlg-XsTZM4p-Ktk41C1MjJ7Vg0GRA" alt="Fresh market vegetables and basmati rice" class="w-full sm:w-44 h-44 sm:h-auto object-cover shrink-0" data-stitch-original-src="2e9f86558f41dc70===../../images/food_grains_produce.jpg">
+              <div class="p-5 flex flex-col justify-between gap-gutter-sm flex-1">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Rice &amp; Produce</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-primary-text mt-2" data-design-text-token="title-md">Fresh Vegetables &amp; Basmati Rice (45 kg)</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Kothrud, Pune • 4.1 km away</p>
+                </div>
+                <a href="../ngo-available-food/AvailableFoodDonations.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-md">Request Collection</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Verified Medical Assistance Requests -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Verified Medical Requests</h2>
+              <a href="../fund-dashboard/MedicalFundDashboard.html" class="font-label text-label-lg text-on-secondary-container hover:underline" data-design-text-token="label-lg">View all</a>
+            </div>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-white border border-border rounded-md p-6 shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Ramesh Kulkarni — Cardiac Valve Surgery</h3>
+                  <p class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">KEM Hospital, Parel, Mumbai</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Verified</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 68%;"></div>
+                </div>
+                <div class="flex items-center justify-between text-body-sm tabular-nums">
+                  <span class="text-primary-text font-semibold" data-design-text-token="body-sm">₹1,70,000 raised</span>
+                  <span class="text-secondary-text" data-design-text-token="body-sm">Goal ₹2,50,000</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm">
+                <a href="../qr-donation/QRCodeDonation.html" class="flex-1 text-center px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Donate Now</a>
+                <a href="../fund-dashboard/MedicalFundDashboard.html" class="px-4 py-2 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">Details</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-white border border-border rounded-md p-6 shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Meena Devi — Pediatric Oncology Care</h3>
+                  <p class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">AIIMS, Ansari Nagar, New Delhi</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Verified</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 45%;"></div>
+                </div>
+                <div class="flex items-center justify-between text-body-sm tabular-nums">
+                  <span class="text-primary-text font-semibold" data-design-text-token="body-sm">₹81,000 raised</span>
+                  <span class="text-secondary-text" data-design-text-token="body-sm">Goal ₹1,80,000</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm">
+                <a href="../qr-donation/QRCodeDonation.html" class="flex-1 text-center px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Donate Now</a>
+                <a href="../fund-dashboard/MedicalFundDashboard.html" class="px-4 py-2 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">Details</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="py-12 bg-surface border-b border-border">
+        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <h2 class="font-headline text-headline-md text-primary-text mb-6" data-design-text-token="headline-md">Frequently Asked Questions</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <details class="bg-white border border-border rounded-md p-5" open>
+              <summary class="font-title text-title-md text-primary-text cursor-pointer" data-design-text-token="title-md">How are medical fund requests verified before appearing publicly?</summary>
+              <p class="font-body text-body-md text-secondary-text mt-3" data-design-text-token="body-md">Every applicant must upload a valid medical certificate, hospital estimate, and payment QR code. An administrator reviews all documents before approving the case for public visibility.</p>
+            </details>
+            <details class="bg-white border border-border rounded-md p-5">
+              <summary class="font-title text-title-md text-primary-text cursor-pointer" data-design-text-token="title-md">How quickly are food donations collected?</summary>
+              <p class="font-body text-body-md text-secondary-text mt-3" data-design-text-token="body-md">Each food listing highlights its preparation time and expiry window so nearby NGOs and orphanages can prioritize urgent pickups within hours.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-white border-t border-border py-10">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+        <div>
+          <div class="flex items-center gap-gutter-sm mb-3">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <span class="font-headline text-title-md text-primary-text" data-design-text-token="title-md">FoodShare</span>
+          </div>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Connecting Communities. Eliminating Waste. Funding Hope.</p>
+        </div>
+        <div>
+          <h3 class="font-label text-label-md text-primary-text mb-3" data-design-text-token="label-md">Food Module</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-secondary-text">
+            <li><a href="../donate-food/DonateFood.html" class="hover:text-primary" data-design-text-token="body-sm">Donate Excess Food</a></li>
+            <li><a href="../ngo-available-food/AvailableFoodDonations.html" class="hover:text-primary" data-design-text-token="body-sm">NGO Available Food</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label text-label-md text-primary-text mb-3" data-design-text-token="label-md">Medical Fund Module</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-secondary-text">
+            <li><a href="../fund-dashboard/MedicalFundDashboard.html" class="hover:text-secondary-deep" data-design-text-token="body-sm">Verified Medical Cases</a></li>
+            <li><a href="../request-fund/RequestFund.html" class="hover:text-secondary-deep" data-design-text-token="body-sm">Request Assistance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label text-label-md text-primary-text mb-3" data-design-text-token="label-md">Governance &amp; Contact</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-secondary-text">
+            <li><a href="#how-it-works" class="hover:text-primary" data-design-text-token="body-sm">Verification Process</a></li>
+            <li data-design-text-token="body-sm">support@foodshare.org.in • +91 22 4890 1200</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.hidden = !mobileMenu.hidden;
+    });
+
+    const tabFoodBtn = document.getElementById('tabFoodBtn');
+    const tabFundBtn = document.getElementById('tabFundBtn');
+    const panelFoodFlow = document.getElementById('panelFoodFlow');
+    const panelFundFlow = document.getElementById('panelFundFlow');
+
+    tabFoodBtn.addEventListener('click', () => {
+      panelFoodFlow.hidden = false;
+      panelFundFlow.hidden = true;
+      tabFoodBtn.className = 'px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      tabFundBtn.className = 'px-4 py-2 rounded bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change';
+    });
+
+    tabFundBtn.addEventListener('click', () => {
+      panelFoodFlow.hidden = true;
+      panelFundFlow.hidden = false;
+      tabFundBtn.className = 'px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change';
+      tabFoodBtn.className = 'px-4 py-2 rounded bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change';
+    });
+
+    (function syncHomeSession() {
+      let currentUser = null;
+      try { currentUser = JSON.parse(localStorage.getItem('foodshare_current_user') || 'null'); } catch {}
+      const homeAdminVerifyBtn = document.getElementById('homeAdminVerifyBtn');
+      const mobileAdminVerifyBtn = document.getElementById('mobileAdminVerifyBtn');
+      const homeLoginBtn = document.getElementById('homeLoginBtn');
+      const homeRegisterBtn = document.getElementById('homeRegisterBtn');
+
+      if (currentUser) {
+        if (homeLoginBtn) homeLoginBtn.textContent = currentUser.name + (currentUser.role === 'admin' ? ' (Admin)' : '');
+        if (homeRegisterBtn) homeRegisterBtn.hidden = true;
+        if (currentUser.role === 'admin') {
+          if (homeAdminVerifyBtn) homeAdminVerifyBtn.hidden = false;
+          if (mobileAdminVerifyBtn) mobileAdminVerifyBtn.hidden = false;
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>

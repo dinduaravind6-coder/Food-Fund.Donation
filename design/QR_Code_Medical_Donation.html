@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Medical Donation — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-border">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-gutter-xl py-4 flex items-center justify-between">
+        <a href="../fund-dashboard/MedicalFundDashboard.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+          Verified Case MED-8841
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-10">
+      <!-- Confirmation Notice (shown after submitting transaction reference) -->
+      <div id="donationSubmittedBanner" hidden class="mb-6 bg-light-orange border border-secondary rounded-md p-5 flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[24px] text-on-secondary-container shrink-0" aria-hidden="true">pending_actions</span>
+        <div>
+          <h2 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">Contribution Reference Recorded</h2>
+          <p class="font-body text-body-md text-on-secondary-container mt-1" data-design-text-token="body-md">
+            Thank you! Your contribution of <strong id="recordedAmount" class="tabular-nums">₹5,000</strong> (Ref: <strong id="recordedRef" class="tabular-nums">UTR412988012</strong>) has been logged for verification against the recipient&#39;s bank statement.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: Case Summary & QR Code -->
+        <section class="lg:col-span-5 bg-white border border-border rounded-lg p-6 shadow-sm flex flex-col gap-gutter-lg">
+          <div class="border-b border-border pb-4">
+            <p class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">VERIFIED CASE ID: MED-8841</p>
+            <h1 class="font-headline text-headline-md text-primary-text mt-1" data-design-text-token="headline-md">Ramesh Kulkarni</h1>
+            <p class="font-body text-body-md text-secondary-text mt-1" data-design-text-token="body-md">Cardiac Valve Replacement • KEM Hospital, Mumbai</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm bg-surface-muted rounded-md p-4">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Requested</p>
+              <p class="font-title text-title-md text-primary-text tabular-nums" data-design-text-token="title-md">₹2,50,000</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Remaining</p>
+              <p class="font-title text-title-md text-on-secondary-container tabular-nums" data-design-text-token="title-md">₹80,000</p>
+            </div>
+          </div>
+
+          <!-- Approved Payment QR Code -->
+          <div class="bg-light-orange border border-secondary/30 rounded-lg p-6 flex flex-col items-center text-center gap-gutter-md">
+            <p class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Scan Approved UPI QR Code</p>
+            <div class="bg-white p-4 rounded-md border border-border shadow-sm">
+              <!-- Crisp Vector QR Code -->
+              <svg width="168" height="168" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified UPI Payment QR Code for Ramesh Kulkarni">
+                <rect width="21" height="21" fill="#FFFFFF"></rect>
+                <rect x="1" y="1" width="7" height="7" fill="#1E293B"></rect><rect x="2" y="2" width="5" height="5" fill="#FFFFFF"></rect><rect x="3" y="3" width="3" height="3" fill="#1E293B"></rect>
+                <rect x="13" y="1" width="7" height="7" fill="#1E293B"></rect><rect x="14" y="2" width="5" height="5" fill="#FFFFFF"></rect><rect x="15" y="3" width="3" height="3" fill="#1E293B"></rect>
+                <rect x="1" y="13" width="7" height="7" fill="#1E293B"></rect><rect x="2" y="14" width="5" height="5" fill="#FFFFFF"></rect><rect x="3" y="15" width="3" height="3" fill="#1E293B"></rect>
+                <rect x="9" y="2" width="2" height="2" fill="#1E293B"></rect><rect x="10" y="5" width="2" height="3" fill="#1E293B"></rect>
+                <rect x="2" y="9" width="3" height="2" fill="#1E293B"></rect><rect x="7" y="9" width="4" height="2" fill="#1E293B"></rect><rect x="13" y="9" width="3" height="2" fill="#1E293B"></rect><rect x="18" y="9" width="2" height="3" fill="#1E293B"></rect>
+                <rect x="9" y="13" width="3" height="2" fill="#1E293B"></rect><rect x="14" y="13" width="2" height="2" fill="#1E293B"></rect><rect x="17" y="14" width="3" height="3" fill="#1E293B"></rect>
+                <rect x="10" y="17" width="3" height="3" fill="#1E293B"></rect><rect x="15" y="18" width="4" height="2" fill="#1E293B"></rect>
+              </svg>
+            </div>
+            <div class="w-full bg-white rounded border border-border px-3 py-2 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-primary-text tabular-nums" data-design-text-token="body-sm">rameshkulkarni@okicici</span>
+              <button id="copyUpiBtn" type="button" class="font-label text-label-sm text-on-secondary-container hover:underline" data-design-text-token="label-sm">Copy UPI</button>
+            </div>
+            <p class="font-body text-body-sm text-on-secondary-container text-pretty" data-design-text-token="body-sm">
+              Direct Transfer Notice: Funds are transferred directly to the verified recipient&#39;s account. FoodShare does not hold donor funds.
+            </p>
+          </div>
+        </section>
+
+        <!-- Right Column: Payment Instructions & Contribution Confirmation -->
+        <section class="lg:col-span-7 bg-white border border-border rounded-lg p-6 lg:p-8 shadow-sm flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Complete Your Contribution</h2>
+            <p class="font-body text-body-md text-secondary-text mt-1" data-design-text-token="body-md">
+              Follow these steps using any UPI app (GPay, PhonePe, Paytm, BHIM), then submit your transaction reference below.
+            </p>
+          </div>
+
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <li class="bg-surface-muted rounded p-3.5">
+              <p class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">1. Scan QR / UPI</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Verify recipient name before paying.</p>
+            </li>
+            <li class="bg-surface-muted rounded p-3.5">
+              <p class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">2. Transfer Amount</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Send any amount directly via UPI.</p>
+            </li>
+            <li class="bg-surface-muted rounded p-3.5">
+              <p class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">3. Log Reference</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Enter UTR number for audit tracking.</p>
+            </li>
+          </ol>
+
+          <form id="qrContributionForm" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Contribution Amount (₹) *</span>
+              <input id="contribAmount" type="number" min="100" required placeholder="e.g. 5000" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Transaction Reference / UTR Number *</span>
+              <input id="txnRef" type="text" required placeholder="12-digit UPI / UTR reference number" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Upload Payment Screenshot (Optional)</span>
+              <input type="file" accept="image/*" class="w-full rounded border border-border bg-surface px-3 py-2 font-body text-body-sm text-on-surface-muted">
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Uploading a screenshot helps speed up verification; status remains pending until confirmed.</span>
+            </label>
+
+            <p id="qrError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid contribution amount (minimum ₹100) and transaction reference number.</p>
+
+            <button type="submit" data-component-id="button-secondary-fund" data-component-type="button" data-component-variant="secondary" class="mt-2 w-full px-6 py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">I Have Donated</span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('copyUpiBtn').addEventListener('click', (e) => {
+      e.target.textContent = 'Copied!';
+      setTimeout(() => { e.target.textContent = 'Copy UPI'; }, 1800);
+    });
+
+    const form = document.getElementById('qrContributionForm');
+    const qrError = document.getElementById('qrError');
+    const banner = document.getElementById('donationSubmittedBanner');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amt = Number(document.getElementById('contribAmount').value);
+      const ref = document.getElementById('txnRef').value.trim();
+      if (!amt || amt < 100 || !ref) {
+        qrError.hidden = false;
+        return;
+      }
+      qrError.hidden = true;
+      document.getElementById('recordedAmount').textContent = '₹' + amt.toLocaleString('en-IN');
+      document.getElementById('recordedRef').textContent = ref;
+      banner.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+
+</body></html>

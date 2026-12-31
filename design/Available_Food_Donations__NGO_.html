@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Food Donations — NGO Portal — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- NGO Sidebar -->
+    <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-border shrink-0 lg:min-h-screen flex flex-col justify-between">
+      <div class="p-6 flex flex-col gap-gutter-lg">
+        <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+        </a>
+
+        <nav class="flex lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="NGO Navigation">
+          <a href="AvailableFoodDonations.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-green text-on-primary-container font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span>Browse Food</span>
+          </a>
+          <a href="../donate-food/DonateFood.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-secondary-text hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span>Donate Food</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-secondary-text hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span>Public Home</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:block p-6 border-t border-border">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-green text-on-primary-container flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">AS</div>
+          <div>
+            <p class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Asha Kiran Trust</p>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Registered NGO • BLR</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 lg:p-10 max-w-6xl">
+      <div class="mb-4">
+        <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+      </div>
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-6">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text" data-design-text-token="headline-lg">Available Food Donations</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-1" data-design-text-token="body-md">Claim surplus meals from verified donors near your shelter or orphanage.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-full bg-light-green text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          3 Active Listings Nearby
+        </span>
+      </header>
+
+      <!-- Search & Filter Bar -->
+      <section class="bg-white border border-border rounded-md p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-secondary-text absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="searchFood" type="search" placeholder="Search food or locality..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <select id="filterCategory" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="all">All Categories</option>
+          <option value="Cooked Meals">Cooked Meals</option>
+          <option value="Rice and Grains">Rice and Grains</option>
+          <option value="Bakery Items">Bakery Items</option>
+        </select>
+        <select id="filterDistance" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="all">Any Distance</option>
+          <option value="5">Within 5 km</option>
+          <option value="10">Within 10 km</option>
+        </select>
+        <select id="sortFood" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="nearest">Sort by Nearest</option>
+          <option value="expiring">Sort by Expiring Soon</option>
+        </select>
+      </section>
+
+      <!-- Toast Confirmation -->
+      <div id="ngoToast" hidden class="mb-6 bg-light-green border border-primary rounded-md p-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-dark-green" aria-hidden="true">check_circle</span>
+          <p id="ngoToastText" class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Collection requested! Donor contact details unlocked.</p>
+        </div>
+        <button id="closeNgoToast" type="button" class="text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Dismiss</button>
+      </div>
+
+      <!-- Food Cards Grid -->
+      <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="food-card h-full bg-white border border-border rounded-md overflow-hidden shadow-sm flex flex-col justify-between" data-category="Cooked Meals" data-distance="2.4">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC63_DS0N96Amrvpzuf_5nrTrsYk7p0RD4I_DbU3rCYxipwKdfkqp0KOno085omtQeEyzb25tCd-ZhRodowfgu56FQOjosPxEVuLRvyFfxD2FHPMgBFrhqdIyD9KpwYXH8Eqm5_fB9Ijd72w_QfZYdG1qxQ3xWa0d3aWcBS30UJwabjllDLbrLr03qE0vo4BKrz_qu2t88sU6wkl_xm2OdHhkw4dGlI53W4ChFqJ1FbosSjq3siJ3iHHw" alt="Veg Pulao and Dal Tadka" class="w-full h-44 object-cover" data-stitch-original-src="7e71d94150900482===../../images/food_cooked_meals.jpg">
+            <div class="p-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Cooked Meals</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Expires 22:00</span>
+              </div>
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Veg Pulao, Dal Tadka &amp; Rotis</h2>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Quantity: 80 Meals • Vegetarian</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Indiranagar, Bengaluru • 2.4 km away</p>
+              <p class="font-body text-body-sm text-primary-text tabular-nums" data-design-text-token="body-sm">Donor: Ananya D. (+91 98201 44310)</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex items-center gap-gutter-sm">
+            <button type="button" class="request-btn flex-1 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-item="Veg Pulao, Dal Tadka &amp; Rotis" data-design-text-token="label-md">Request Collection</button>
+          </div>
+        </article>
+
+        <article class="food-card h-full bg-white border border-border rounded-md overflow-hidden shadow-sm flex flex-col justify-between" data-category="Rice and Grains" data-distance="4.1">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3dJKeIOa6Hh9zlLYVFzovwMlJQnmrH_dEHpJWU1TpVFp8zzBXOM-qNA_oq8ihBUbIu_L6ZO-E3hOfn4LRjDgIo-LRyVhIcYbYQPd42tY5_4-hfTPytKoF0Ja8dHl8ClloIv957-PIWYnt4wxbsY-sS_ZJFvng8yE4EZBdnLubvG7GLQLIXgCxf8QQk4HvXpEglSeqJF-ZAOr6P6NnXQRyqdMLCHz68Xlg-XsTZM4p-Ktk41C1MjJ7Vg0GRA" alt="Fresh Vegetables and Basmati Rice" class="w-full h-44 object-cover" data-stitch-original-src="2e9f86558f41dc70===../../images/food_grains_produce.jpg">
+            <div class="p-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Rice and Grains</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">21 Dec, 18:00</span>
+              </div>
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Fresh Vegetables &amp; Basmati Rice</h2>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Quantity: 45 kg • Sealed Sacks</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Koramangala 4th Block • 4.1 km away</p>
+              <p class="font-body text-body-sm text-primary-text tabular-nums" data-design-text-token="body-sm">Donor: Metro Mart (+91 98450 77120)</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex items-center gap-gutter-sm">
+            <button type="button" class="request-btn flex-1 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-item="Fresh Vegetables &amp; Basmati Rice" data-design-text-token="label-md">Request Collection</button>
+          </div>
+        </article>
+
+        <article class="food-card h-full bg-white border border-border rounded-md overflow-hidden shadow-sm flex flex-col justify-between" data-category="Bakery Items" data-distance="6.8">
+          <div>
+            <div class="w-full h-44 bg-light-green flex items-center justify-center text-dark-green">
+              <span class="material-symbols-outlined text-[48px]" aria-hidden="true">bakery_dining</span>
+            </div>
+            <div class="p-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Bakery Items</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Expires 23:30</span>
+              </div>
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Whole Wheat Bread &amp; Fruit Buns</h2>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Quantity: 120 Packets • Vegetarian</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Jayanagar 3rd Block • 6.8 km away</p>
+              <p class="font-body text-body-sm text-primary-text tabular-nums" data-design-text-token="body-sm">Donor: BakeHouse (+91 99001 33490)</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex items-center gap-gutter-sm">
+            <button type="button" class="request-btn flex-1 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-item="Whole Wheat Bread &amp; Fruit Buns" data-design-text-token="label-md">Request Collection</button>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchFood');
+    const filterCat = document.getElementById('filterCategory');
+    const cards = Array.from(document.querySelectorAll('.food-card'));
+
+    function applyFilters() {
+      const q = searchInput.value.toLowerCase();
+      const cat = filterCat.value;
+      cards.forEach((card) => {
+        const matchesText = card.textContent.toLowerCase().includes(q);
+        const matchesCat = cat === 'all' || card.dataset.category === cat;
+        card.hidden = !(matchesText && matchesCat);
+      });
+    }
+    searchInput.addEventListener('input', applyFilters);
+    filterCat.addEventListener('change', applyFilters);
+
+    const ngoToast = document.getElementById('ngoToast');
+    const ngoToastText = document.getElementById('ngoToastText');
+    document.querySelectorAll('.request-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Collection Requested';
+        btn.disabled = true;
+        btn.className = 'flex-1 px-4 py-2.5 rounded bg-surface-muted text-on-surface-muted font-label text-label-md cursor-not-allowed';
+        ngoToastText.textContent = 'Collection request sent for "' + btn.dataset.item + '". Donor notified for pickup.';
+        ngoToast.hidden = false;
+      });
+    });
+    document.getElementById('closeNgoToast').addEventListener('click', () => { ngoToast.hidden = true; });
+  </script>
+
+
+</body></html>

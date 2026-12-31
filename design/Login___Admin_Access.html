@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Administrator Access — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+          </a>
+        </div>
+        <a href="../public-home/Home.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Public Home</a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-10 flex flex-col gap-gutter-xl">
+      <!-- Auth Split View (shown when logged out) -->
+      <div id="authSplitView" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Side: Normal User Sign In / Register -->
+        <section class="lg:col-span-7 bg-white border border-border rounded-lg p-6 lg:p-8 shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-4">
+            <div>
+              <h1 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Community Member Access</h1>
+              <p class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">Sign in or register to donate food, browse NGO listings, or request medical aid.</p>
+            </div>
+            <div class="inline-flex rounded bg-surface-muted p-1 border border-border">
+              <button id="userSignInTab" type="button" class="px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Sign In</button>
+              <button id="userRegisterTab" type="button" class="px-3.5 py-1.5 rounded bg-transparent text-primary-text font-label text-label-md hover:bg-white transition-colors duration-state-change" data-design-text-token="label-md">Register</button>
+            </div>
+          </div>
+
+          <form id="userAuthForm" class="flex flex-col gap-gutter-md" novalidate>
+            <div id="userNameWrap" hidden>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Full Name *</span>
+                <input id="userName" type="text" placeholder="e.g. Ananya Deshmukh" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+            <div id="userRoleWrap" hidden>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Account Type</span>
+                <select id="userType" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="Food Donor">Food Donor</option>
+                  <option value="NGO / Orphanage">NGO / Orphanage</option>
+                  <option value="Medical Aid Applicant">Medical Aid Applicant</option>
+                  <option value="Financial Donor">Financial Donor</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Email Address *</span>
+              <input id="userEmail" type="email" required placeholder="you@example.in" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Password *</span>
+              <input id="userPassword" type="password" required placeholder="Enter password" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <p id="userAuthError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your email and password.</p>
+            <button id="userSubmitBtn" type="submit" class="w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-lg">
+              Sign In as Community Member
+            </button>
+          </form>
+        </section>
+
+        <!-- Right Side: Administrator Sign In / First-Admin Registration -->
+        <aside class="lg:col-span-5 bg-white border border-border rounded-lg p-6 lg:p-8 shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">admin_panel_settings</span>
+              Administrator Side
+            </span>
+            <span id="adminClaimBadge" class="px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Unclaimed</span>
+          </div>
+
+          <div>
+            <h2 id="adminPanelHeading" class="font-headline text-headline-md text-primary-text text-balance" data-design-text-token="headline-md">Administrator Sign In</h2>
+            <p id="adminPanelSubtext" class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">
+              The very first person to sign in here registers as the sole Administrator. Once claimed, no other user can access this admin profile.
+            </p>
+          </div>
+
+          <form id="adminSideForm" class="flex flex-col gap-gutter-md" novalidate>
+            <div id="adminNameWrap">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Administrator Name *</span>
+                <input id="adminSideName" type="text" placeholder="e.g. Dr. Vikram Rao" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Admin Email *</span>
+              <input id="adminSideEmail" type="email" required placeholder="admin@foodshare.org.in" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Admin Passkey *</span>
+              <input id="adminSidePasskey" type="password" required placeholder="Create or enter admin passkey" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <p id="adminSideError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm"></p>
+            <button id="adminSideSubmitBtn" type="submit" class="w-full px-5 py-2.5 rounded bg-primary-text text-white font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">
+              Register &amp; Sign In as First Admin
+            </button>
+          </form>
+
+          <div class="rounded bg-surface-muted p-3.5 flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+            <p id="adminLockNote" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Single-admin lock: whoever registers here first owns the Admin profile and unlocks the Verify Fund Request page.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Signed-In Profile View (shown after login) -->
+      <section id="profileView" hidden class="flex flex-col gap-gutter-xl">
+        <div class="bg-white border border-border rounded-lg p-6 lg:p-8 shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div id="profileAvatar" class="w-12 h-12 rounded-full bg-light-green text-on-primary-container flex items-center justify-center font-headline text-title-md">AD</div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 id="profileName" class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">User Profile</h1>
+                <span id="profileRoleBadge" class="px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Community Member</span>
+              </div>
+              <p id="profileEmail" class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../public-home/Home.html" class="px-4 py-2 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-md">Go to Home</a>
+            <button id="signOutBtn" type="button" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Section (visible ONLY when signed in as the registered Admin) -->
+        <div id="adminOnlySection" hidden class="bg-primary-text text-white rounded-lg p-6 lg:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+              Admin Profile Exclusive
+            </span>
+            <h2 class="font-headline text-headline-md text-white mt-1" data-design-text-token="headline-md">Verify Fund Request Page</h2>
+            <p class="font-body text-body-md text-border max-w-2xl" data-design-text-token="body-md">
+              Inspect submitted medical certificates, hospital estimates, and UPI QR codes, then approve or reject requests before they appear publicly.
+            </p>
+          </div>
+          <a href="../admin-verification/AdminMedicalVerification.html" class="px-5 py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change whitespace-nowrap shrink-0" data-design-text-token="label-lg">
+            Verify Fund Request
+          </a>
+        </div>
+
+        <!-- Standard Food & Fund Actions (available to both Admin and normal users) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="bg-light-green border border-primary/20 rounded-lg p-6 flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-primary-container" data-design-text-token="title-lg">Food Module</h2>
+              <p class="font-body text-body-md text-on-primary-container mt-1" data-design-text-token="body-md">Donate surplus food or browse available food listings nearby.</p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="../donate-food/DonateFood.html" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-md">Donate Excess Food</a>
+              <a href="../ngo-available-food/AvailableFoodDonations.html" class="px-4 py-2 rounded bg-white border border-border text-primary-text font-label text-label-md hover:bg-surface transition-colors duration-state-change" data-design-text-token="label-md">Browse Food Module</a>
+            </div>
+          </div>
+
+          <div class="bg-light-orange border border-secondary/30 rounded-lg p-6 flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-secondary-container" data-design-text-token="title-lg">Fund Module</h2>
+              <p class="font-body text-body-md text-on-secondary-container mt-1" data-design-text-token="body-md">Contribute to verified medical cases or submit a new fund request.</p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="../fund-dashboard/MedicalFundDashboard.html" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-white transition-colors duration-state-change" data-design-text-token="label-md">View Verified Cases</a>
+              <a href="../request-fund/RequestFund.html" class="px-4 py-2 rounded bg-white border border-border text-primary-text font-label text-label-md hover:bg-surface transition-colors duration-state-change" data-design-text-token="label-md">Request Medical Aid</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ADMIN_KEY = 'foodshare_admin_account';
+    const USER_KEY = 'foodshare_current_user';
+
+    function safeGet(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+    function safeRemove(key) {
+      try { localStorage.removeItem(key); } catch {}
+    }
+
+    const authSplitView = document.getElementById('authSplitView');
+    const profileView = document.getElementById('profileView');
+    const adminOnlySection = document.getElementById('adminOnlySection');
+
+    // User tabs
+    const userSignInTab = document.getElementById('userSignInTab');
+    const userRegisterTab = document.getElementById('userRegisterTab');
+    const userNameWrap = document.getElementById('userNameWrap');
+    const userRoleWrap = document.getElementById('userRoleWrap');
+    const userSubmitBtn = document.getElementById('userSubmitBtn');
+    const userAuthError = document.getElementById('userAuthError');
+    let isUserRegister = false;
+
+    userSignInTab.addEventListener('click', () => {
+      isUserRegister = false;
+      userNameWrap.hidden = true;
+      userRoleWrap.hidden = true;
+      userSubmitBtn.textContent = 'Sign In as Community Member';
+      userSignInTab.className = 'px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      userRegisterTab.className = 'px-3.5 py-1.5 rounded bg-transparent text-primary-text font-label text-label-md hover:bg-white transition-colors duration-state-change';
+    });
+
+    userRegisterTab.addEventListener('click', () => {
+      isUserRegister = true;
+      userNameWrap.hidden = false;
+      userRoleWrap.hidden = false;
+      userSubmitBtn.textContent = 'Register Community Account';
+      userRegisterTab.className = 'px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      userSignInTab.className = 'px-3.5 py-1.5 rounded bg-transparent text-primary-text font-label text-label-md hover:bg-white transition-colors duration-state-change';
+    });
+
+    function syncUI() {
+      const registeredAdmin = safeGet(ADMIN_KEY);
+      const currentUser = safeGet(USER_KEY);
+
+      const adminClaimBadge = document.getElementById('adminClaimBadge');
+      const adminPanelHeading = document.getElementById('adminPanelHeading');
+      const adminPanelSubtext = document.getElementById('adminPanelSubtext');
+      const adminNameWrap = document.getElementById('adminNameWrap');
+      const adminSideSubmitBtn = document.getElementById('adminSideSubmitBtn');
+      const adminLockNote = document.getElementById('adminLockNote');
+
+      if (registeredAdmin) {
+        adminClaimBadge.textContent = 'Locked to Registered Admin';
+        adminClaimBadge.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+        adminPanelHeading.textContent = 'Administrator Sign In';
+        adminPanelSubtext.textContent = 'An administrator account is already registered. Only the registered administrator can sign in here.';
+        adminNameWrap.hidden = true;
+        adminSideSubmitBtn.textContent = 'Sign In as Registered Admin';
+        adminLockNote.textContent = 'Admin profile is locked to the first registered administrator. No other user can register or access it.';
+      } else {
+        adminClaimBadge.textContent = 'Unclaimed';
+        adminClaimBadge.className = 'px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm';
+        adminPanelHeading.textContent = 'Claim First Admin Account';
+        adminPanelSubtext.textContent = 'The very first person to sign in here registers as the sole Administrator of FoodShare.';
+        adminNameWrap.hidden = false;
+        adminSideSubmitBtn.textContent = 'Register & Sign In as First Admin';
+        adminLockNote.textContent = 'Single-admin lock: whoever registers here first owns the Admin profile and unlocks the Verify Fund Request page.';
+      }
+
+      if (currentUser) {
+        authSplitView.hidden = true;
+        profileView.hidden = false;
+        document.getElementById('profileName').textContent = currentUser.name;
+        document.getElementById('profileEmail').textContent = currentUser.email;
+        document.getElementById('profileAvatar').textContent = currentUser.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+        const badge = document.getElementById('profileRoleBadge');
+        if (currentUser.role === 'admin') {
+          badge.textContent = 'Administrator';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm';
+          adminOnlySection.hidden = false;
+        } else {
+          badge.textContent = currentUser.userType || 'Community Member';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm';
+          adminOnlySection.hidden = true;
+        }
+      } else {
+        authSplitView.hidden = false;
+        profileView.hidden = true;
+        adminOnlySection.hidden = true;
+      }
+    }
+
+    document.getElementById('userAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('userEmail').value.trim();
+      const password = document.getElementById('userPassword').value.trim();
+      const nameInput = document.getElementById('userName').value.trim();
+      if (!email || !password || (isUserRegister && !nameInput)) {
+        userAuthError.hidden = false;
+        return;
+      }
+      userAuthError.hidden = true;
+      const name = isUserRegister ? nameInput : email.split('@')[0];
+      const userType = document.getElementById('userType').value;
+      safeSet(USER_KEY, { name, email, role: 'user', userType });
+      syncUI();
+    });
+
+    const adminSideError = document.getElementById('adminSideError');
+    document.getElementById('adminSideForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const registeredAdmin = safeGet(ADMIN_KEY);
+      const email = document.getElementById('adminSideEmail').value.trim().toLowerCase();
+      const passkey = document.getElementById('adminSidePasskey').value.trim();
+      const name = document.getElementById('adminSideName').value.trim();
+
+      if (!email || !passkey) {
+        adminSideError.textContent = 'Please enter both Admin Email and Passkey.';
+        adminSideError.hidden = false;
+        return;
+      }
+
+      if (!registeredAdmin) {
+        if (!name) {
+          adminSideError.textContent = 'Please enter your full name to register as the first Administrator.';
+          adminSideError.hidden = false;
+          return;
+        }
+        const adminAccount = { name, email, passkey };
+        safeSet(ADMIN_KEY, adminAccount);
+        safeSet(USER_KEY, { name, email, role: 'admin' });
+        adminSideError.hidden = true;
+        syncUI();
+        return;
+      }
+
+      if (email !== registeredAdmin.email || passkey !== registeredAdmin.passkey) {
+        adminSideError.textContent = 'Access Denied: An administrator account is already registered. Only the registered admin can access this profile.';
+        adminSideError.hidden = false;
+        return;
+      }
+
+      adminSideError.hidden = true;
+      safeSet(USER_KEY, { name: registeredAdmin.name, email: registeredAdmin.email, role: 'admin' });
+      syncUI();
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      safeRemove(USER_KEY);
+      syncUI();
+    });
+
+    syncUI();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Excess Food — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Food Donor Sidebar -->
+    <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-border shrink-0 lg:min-h-screen flex flex-col justify-between">
+      <div class="p-6 flex flex-col gap-gutter-lg">
+        <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+        </a>
+
+        <nav class="flex lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Food Donor Navigation">
+          <a href="DonateFood.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-green text-on-primary-container font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span>Donate Food</span>
+          </a>
+          <a href="../ngo-available-food/AvailableFoodDonations.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-secondary-text hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span>Browse Food</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-secondary-text hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span>Public Home</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:block p-6 border-t border-border">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-green text-on-primary-container flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">AD</div>
+          <div>
+            <p class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Ananya Deshmukh</p>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Verified Food Donor</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 lg:p-10 max-w-5xl">
+      <div class="mb-4">
+        <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+      </div>
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-8">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text" data-design-text-token="headline-lg">Donate Excess Food</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-1" data-design-text-token="body-md">Log surplus food with an accurate expiry window so nearby NGOs can arrange immediate pickup.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+          Mobile Verified (+91 98201 44310)
+        </span>
+      </header>
+
+      <!-- Success Banner (shown on submit) -->
+      <div id="successBanner" hidden class="mb-6 bg-light-green border border-primary rounded-md p-5 flex items-start justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-dark-green shrink-0" aria-hidden="true">check_circle</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Food Donation Published!</h2>
+            <p class="font-body text-body-md text-on-primary-container mt-1" data-design-text-token="body-md">
+              Reference ID: <strong id="donationRefId" class="tabular-nums">FS-2026-1089</strong>. Nearby NGOs within 10 km have been notified.
+            </p>
+          </div>
+        </div>
+        <a href="../ngo-available-food/AvailableFoodDonations.html" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">View Listing</a>
+      </div>
+
+      <form id="donateFoodForm" class="flex flex-col gap-gutter-xl" novalidate>
+        <!-- Section 1: Donor Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <h2 class="font-title text-title-lg text-primary-text mb-4" data-design-text-token="title-lg">Donor Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Donor Name *</span>
+              <input id="donorName" type="text" required value="Ananya Deshmukh" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Mobile Number *</span>
+              <input id="donorMobile" type="tel" required value="+91 98201 44310" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Email Address *</span>
+              <input id="donorEmail" type="email" required value="ananya.deshmukh@spicegarden.in" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 2: Food Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Food Information</h2>
+            <span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Expiry Date &amp; Time Required</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Food Category *</span>
+              <select id="foodCategory" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Cooked Meals</option>
+                <option>Rice and Grains</option>
+                <option>Fruits</option>
+                <option>Vegetables</option>
+                <option>Bakery Items</option>
+                <option>Packaged Food</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Food Name / Description *</span>
+              <input id="foodName" type="text" required placeholder="e.g. Veg Pulao, Dal Tadka &amp; Chapati" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Quantity *</span>
+                <input id="foodQty" type="number" min="1" required placeholder="80" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Unit *</span>
+                <select class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>Meals / Servings</option>
+                  <option>Kilograms (kg)</option>
+                  <option>Packets</option>
+                  <option>Boxes</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Diet Type *</span>
+                <select class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>Vegetarian</option>
+                  <option>Non-Vegetarian</option>
+                  <option>Vegan</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Food Condition *</span>
+                <select class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>Freshly Prepared</option>
+                  <option>Refrigerated</option>
+                  <option>Sealed / Packaged</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Preparation Date &amp; Time *</span>
+              <input type="datetime-local" value="2026-12-20T13:30" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-error" data-design-text-token="label-md">Food Expiry Date &amp; Time *</span>
+              <input id="expiryTime" type="datetime-local" required value="2026-12-20T22:00" class="w-full rounded border border-error bg-error-container/20 px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-error focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs mt-4">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Additional Details</span>
+            <textarea rows="2" placeholder="Allergen info, container return instructions, or gate entry notes..." class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </label>
+        </section>
+
+        <!-- Section 3: Location Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Pickup Location</h2>
+            <button id="geoBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-green text-on-primary-container font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+              <span data-design-text-token="label-md">Get Current Location</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md mb-4">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Locality *</span>
+              <input id="locality" type="text" required value="Indiranagar 100 Feet Road" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Pincode *</span>
+              <input id="pincode" type="text" required value="560038" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Map Coordinates</span>
+              <input id="coords" type="text" readonly value="12.9716° N, 77.6412° E" class="w-full rounded border border-border bg-surface-muted px-3.5 py-2.5 font-body text-body-md text-on-surface-muted tabular-nums">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs mb-4">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Complete Pickup Address *</span>
+            <input id="address" type="text" required value="412, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="rounded-md border border-border bg-surface-muted p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">pin_drop</span>
+              <div>
+                <p class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Interactive Map Marker Active</p>
+                <p id="mapLabel" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pinned at Indiranagar 100 Feet Road, Bengaluru (560038)</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Geodata Ready</span>
+          </div>
+        </section>
+
+        <!-- Guidelines & Submit -->
+        <div class="bg-light-green border border-primary/20 rounded-md p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-dark-green mt-0.5" aria-hidden="true">health_and_safety</span>
+            <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+              Food Donation Guidelines: Ensure food is hygienically packed, unspoiled, and safe for consumption before the listed expiry time.
+            </p>
+          </div>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-dark-green transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-lg">Submit Donation</span>
+          </button>
+        </div>
+        <p id="formError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">Please fill in the Food Name and Quantity before submitting.</p>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const geoBtn = document.getElementById('geoBtn');
+    const coords = document.getElementById('coords');
+    const mapLabel = document.getElementById('mapLabel');
+    geoBtn.addEventListener('click', () => {
+      coords.value = '12.9784° N, 77.6408° E';
+      mapLabel.textContent = 'Updated GPS location: Indiranagar, Bengaluru (560038)';
+    });
+
+    const form = document.getElementById('donateFoodForm');
+    const successBanner = document.getElementById('successBanner');
+    const formError = document.getElementById('formError');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const foodName = document.getElementById('foodName').value.trim();
+      const foodQty = document.getElementById('foodQty').value.trim();
+      if (!foodName || !foodQty) {
+        formError.hidden = false;
+        return;
+      }
+      formError.hidden = true;
+      successBanner.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+
+</body></html>

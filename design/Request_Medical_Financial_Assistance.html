@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Medical Financial Assistance — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Applicant Sidebar -->
+    <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-border shrink-0 lg:min-h-screen flex flex-col justify-between">
+      <div class="p-6 flex flex-col gap-gutter-lg">
+        <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+        </a>
+
+        <nav class="flex lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Applicant Navigation">
+          <a href="RequestFund.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-orange text-on-secondary-container font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span>Fund Request</span>
+          </a>
+          <a href="../fund-dashboard/MedicalFundDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span>Find Donation</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-surface-muted hover:text-primary-text font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span>Public Home</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:block p-6 border-t border-border">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-orange text-on-secondary-container flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">KS</div>
+          <div>
+            <p class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Kavita Sharma</p>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Medical Aid Applicant</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 lg:p-10 max-w-5xl">
+      <div class="mb-4">
+        <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+      </div>
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md mb-8">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text text-balance" data-design-text-token="headline-lg">
+            Request Medical Financial Assistance
+          </h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-1 max-w-prose" data-design-text-token="body-md">
+            Share your medical assistance requirements to connect with people willing to help.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+          Admin Verification Required
+        </span>
+      </header>
+
+      <!-- Submission Confirmation Banner (hidden until submitted) -->
+      <div id="fundSuccessBanner" hidden class="mb-6 bg-light-orange border border-secondary rounded-md p-5 flex items-start justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-on-secondary-container shrink-0" aria-hidden="true">pending_actions</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">Fund Request Submitted for Verification</h2>
+            <p class="font-body text-body-md text-on-secondary-container mt-1" data-design-text-token="body-md">
+              Request ID: <strong class="tabular-nums">MED-8912</strong>. Your application and uploaded medical documents will be reviewed by a FoodShare administrator before appearing publicly on the Medical Fund Dashboard.
+            </p>
+          </div>
+        </div>
+        <a href="../fund-dashboard/MedicalFundDashboard.html" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-md whitespace-nowrap shrink-0" data-design-text-token="label-md">View Dashboard</a>
+      </div>
+
+      <form id="requestFundForm" class="flex flex-col gap-gutter-xl" novalidate>
+        <!-- Section 1: Personal Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <h2 class="font-title text-title-lg text-primary-text mb-4" data-design-text-token="title-lg">Personal Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Full Name *</span>
+              <input id="patientName" type="text" required placeholder="e.g. Kavita Sharma" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Age *</span>
+                <input id="patientAge" type="number" min="1" max="120" required placeholder="42" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Gender *</span>
+                <select class="w-full rounded border border-border bg-white px-3 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Phone Number *</span>
+              <input id="patientPhone" type="tel" required placeholder="+91 98112 65090" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Email Address *</span>
+              <input id="patientEmail" type="email" required placeholder="kavita.sharma@example.in" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs md:col-span-3">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Complete Address *</span>
+              <input id="patientAddress" type="text" required placeholder="House No., Street, Locality" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">City *</span>
+              <input type="text" required placeholder="Gurugram" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">State *</span>
+              <input type="text" required placeholder="Haryana" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Pincode *</span>
+              <input type="text" required placeholder="122002" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 2: Medical Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <h2 class="font-title text-title-lg text-primary-text mb-4" data-design-text-token="title-lg">Medical Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Medical Condition / Diagnosis *</span>
+              <input id="medicalCondition" type="text" required placeholder="e.g. Spinal Orthopedic Surgery" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Hospital Name *</span>
+              <input id="hospitalName" type="text" required placeholder="e.g. Fortis Memorial Research Institute" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Doctor Name (Optional)</span>
+              <input type="text" placeholder="e.g. Dr. Arvind Malhotra" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Medical Treatment Details *</span>
+              <textarea rows="3" required placeholder="Describe the recommended procedure, hospitalization duration, and urgency..." class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 3: Financial Information -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm">
+          <h2 class="font-title text-title-lg text-primary-text mb-4" data-design-text-token="title-lg">Financial Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Requested Amount (₹) *</span>
+              <input id="requestedAmount" type="number" min="1000" required placeholder="220000" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Estimated Medical Expenses (₹) *</span>
+              <input type="number" min="1000" required placeholder="265000" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Assistance Needed For *</span>
+              <select class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <option>Surgery</option>
+                <option>Hospitalization</option>
+                <option>Medicines</option>
+                <option>Medical Tests</option>
+                <option>Emergency Treatment</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-3">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Purpose of Financial Assistance *</span>
+              <input type="text" required placeholder="e.g. Surgical implants, ICU bed charges, and post-operative medication" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 4: Document & Payment QR Upload -->
+        <section class="bg-white border border-border rounded-md p-6 shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Medical Documents &amp; Payment QR</h2>
+            <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Accepted: PDF, JPG, PNG (Max 5 MB each)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs p-4 rounded border border-border bg-surface">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Medical Certificate *</span>
+              <input id="medCertInput" type="file" accept=".pdf,image/*" class="font-body text-body-sm text-on-surface-muted mt-1">
+              <span id="medCertPreview" class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">Required for administrator verification</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs p-4 rounded border border-border bg-surface">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Hospital Estimate / Bill *</span>
+              <input id="billInput" type="file" accept=".pdf,image/*" class="font-body text-body-sm text-on-surface-muted mt-1">
+              <span id="billPreview" class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">Official hospital cost breakdown</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs p-4 rounded border border-border bg-surface">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Supporting Medical Documents</span>
+              <input type="file" accept=".pdf,image/*" multiple class="font-body text-body-sm text-on-surface-muted mt-1">
+              <span class="font-body text-body-sm text-secondary-text mt-1" data-design-text-token="body-sm">Lab reports, prescriptions, or discharge summary</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs p-4 rounded border border-secondary/40 bg-light-orange/50">
+              <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Payment UPI QR Code *</span>
+              <input id="qrInput" type="file" accept="image/*" class="font-body text-body-sm text-on-surface-muted mt-1">
+              <span id="qrPreview" class="font-body text-body-sm text-on-secondary-container mt-1" data-design-text-token="body-sm">Displayed publicly only after admin approval</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Verification Notice & Submit -->
+        <div class="bg-light-orange border border-secondary/30 rounded-md p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-secondary-container mt-0.5" aria-hidden="true">policy</span>
+            <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">
+              Your medical documents remain private to FoodShare administrators. Only approved cases and their payment QR codes appear on the public dashboard.
+            </p>
+          </div>
+          <button type="submit" data-component-id="button-secondary-fund" data-component-type="button" data-component-variant="secondary" class="px-6 py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-white transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-lg">Submit Fund Request</span>
+          </button>
+        </div>
+        <p id="fundFormError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+          Please enter the patient&#39;s Full Name, Medical Condition, Hospital Name, and Requested Amount.
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function attachPreview(inputId, previewId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) {
+          preview.textContent = 'Selected: ' + input.files[0].name;
+        }
+      });
+    }
+    attachPreview('medCertInput', 'medCertPreview');
+    attachPreview('billInput', 'billPreview');
+    attachPreview('qrInput', 'qrPreview');
+
+    const form = document.getElementById('requestFundForm');
+    const errorEl = document.getElementById('fundFormError');
+    const successEl = document.getElementById('fundSuccessBanner');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const cond = document.getElementById('medicalCondition').value.trim();
+      const hosp = document.getElementById('hospitalName').value.trim();
+      const amt = document.getElementById('requestedAmount').value.trim();
+      if (!name || !cond || !hosp || !amt) {
+        errorEl.hidden = false;
+        return;
+      }
+      errorEl.hidden = true;
+      successEl.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+
+</body></html>

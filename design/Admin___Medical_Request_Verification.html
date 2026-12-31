@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Medical Request Verification — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <!-- Restricted Admin Authentication Gate -->
+  <div id="adminAuthGate" class="min-h-screen flex items-center justify-center p-6 bg-surface">
+    <div class="w-full max-w-md bg-white border border-border rounded-lg p-8 shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          Restricted Access
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded bg-primary-text text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Administrator Sign In</h1>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Authorized FoodShare verification officers only.</p>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="flex flex-col gap-gutter-md" novalidate>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Admin Email *</span>
+          <input id="adminEmail" type="email" required value="vikram.rao@foodshare.org.in" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Admin Passkey *</span>
+          <input id="adminPasskey" type="password" required placeholder="Enter admin passkey (demo: admin123)" class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <p id="adminAuthError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">Invalid administrator credentials. Access is restricted to verified admins.</p>
+        <button type="submit" class="w-full px-5 py-2.5 rounded bg-primary-text text-white font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">
+          Verify &amp; Enter Admin Portal
+        </button>
+      </form>
+
+      <div class="rounded bg-surface-muted p-3.5 flex items-start gap-2">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Donors, NGOs, and medical applicants cannot access this portal. Demo passkey: <strong class="text-primary-text">admin123</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPortalShell" hidden class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Dedicated Admin Sidebar -->
+    <aside class="w-full lg:w-64 bg-primary-text text-white shrink-0 lg:min-h-screen flex flex-col justify-between">
+      <div class="p-6 flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-md text-white block" data-design-text-token="title-md">FoodShare Admin</span>
+            <span class="font-body text-body-sm text-border" data-design-text-token="body-sm">Governance Portal</span>
+          </div>
+        </div>
+
+        <nav class="flex lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Administrator Navigation">
+          <a href="AdminMedicalVerification.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span>Medical Verification</span>
+          </a>
+          <a href="../fund-dashboard/MedicalFundDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-white hover:bg-white/10 font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+            <span>Public Fund Board</span>
+          </a>
+          <a href="../ngo-available-food/AvailableFoodDonations.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-white hover:bg-white/10 font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span>Food Listings</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-white hover:bg-white/10 font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Exit Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:block p-6 border-t border-white/15">
+        <p class="font-label text-label-md text-white" data-design-text-token="label-md">Dr. Vikram Rao</p>
+        <p class="font-body text-body-sm text-border" data-design-text-token="body-sm">Chief Verification Officer</p>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-6 lg:p-10 max-w-7xl flex flex-col gap-gutter-lg">
+      <div>
+        <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back</span>
+        </a>
+      </div>
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text" data-design-text-token="headline-lg">Medical Request Verification</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-1" data-design-text-token="body-md">
+            Review medical certificates, hospital estimates, and QR codes. Unapproved requests remain hidden from the public dashboard.
+          </p>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-light-orange text-on-secondary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          2 Pending Verification
+        </span>
+      </header>
+
+      <!-- Status Toast -->
+      <div id="adminToast" hidden class="bg-light-green border border-primary rounded-md p-4 flex items-center justify-between gap-4">
+        <p id="adminToastMsg" class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md"></p>
+        <button id="closeAdminToast" type="button" class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">Dismiss</button>
+      </div>
+
+      <!-- Incoming Applications Table -->
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-white border border-border rounded-md overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-border">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Request ID</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Applicant Name</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Phone</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Medical Condition</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Requested</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted"><span data-design-text-token="label-md">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="bg-light-orange/30">
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text tabular-nums" data-design-text-token="body-md">MED-8904</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text font-medium" data-design-text-token="body-md">Kavita Sharma</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">+91 98112 65090</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text" data-design-text-token="body-md">Spinal Orthopedic Surgery</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text tabular-nums" data-design-text-token="body-md">₹2,20,000</td>
+                <td class="px-4 py-3.5"><span id="status-8904" class="px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Under Verification</span></td>
+                <td class="px-4 py-3.5"><button type="button" class="font-label text-label-md text-dark-green hover:underline" data-design-text-token="label-md">Reviewing</button></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text tabular-nums" data-design-text-token="body-md">MED-8841</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text font-medium" data-design-text-token="body-md">Ramesh Kulkarni</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">+91 98204 11872</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text" data-design-text-token="body-md">Cardiac Valve Surgery</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-primary-text tabular-nums" data-design-text-token="body-md">₹2,50,000</td>
+                <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-light-green text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Approved</span></td>
+                <td class="px-4 py-3.5"><a href="../qr-donation/QRCodeDonation.html" class="font-label text-label-md text-on-secondary-container hover:underline" data-design-text-token="label-md">View Live</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Active Review Panel for MED-8904 -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <div class="lg:col-span-7 bg-white border border-border rounded-md p-6 shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-border pb-4">
+            <div>
+              <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Application Review: MED-8904</h2>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Submitted 19 Dec 2026 • Fortis Hospital, Gurugram</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Private Admin View</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-muted rounded p-4">
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Medical Certificate Preview</p>
+              <p class="font-body text-body-md text-primary-text mt-1" data-design-text-token="body-md">cert_kavita_fortis_2026.pdf</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Signed by Dr. A. Malhotra (Reg. DMC-44102)</p>
+            </div>
+            <div class="bg-surface-muted rounded p-4">
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Uploaded Payment QR</p>
+              <p class="font-body text-body-md text-primary-text mt-1" data-design-text-token="body-md">upi_kavita_sharma.png</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">UPI ID: kavitasharma@sbi</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-2">
+            <h3 class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Verification Checklist</h3>
+            <label class="flex items-center gap-2 font-body text-body-md text-primary-text">
+              <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+              <span data-design-text-token="body-md">Hospital seal &amp; doctor registration verified</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-primary-text">
+              <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+              <span data-design-text-token="body-md">QR payee name matches applicant or hospital</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Decision & Remarks -->
+        <div class="lg:col-span-5 bg-white border border-border rounded-md p-6 shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Administrator Decision</h2>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Administrator Remarks</span>
+              <textarea id="adminRemarks" rows="4" placeholder="Record verification notes or reason for rejection..." class="w-full rounded border border-border bg-white px-3.5 py-2.5 font-body text-body-md text-primary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-2">
+            <button id="approveBtn" type="button" class="w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-dark-green transition-colors duration-state-change" data-design-text-token="label-lg">Approve &amp; Publish Case</button>
+            <button id="reqDocsBtn" type="button" class="w-full px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Request Additional Documents</button>
+            <button id="rejectBtn" type="button" class="w-full px-5 py-2.5 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">Reject Request</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirmModal" hidden class="fixed inset-0 z-50 bg-primary-text/50 flex items-center justify-center p-4">
+      <div class="bg-white border border-border rounded-lg max-w-md w-full p-6 shadow-md flex flex-col gap-gutter-md">
+        <h2 id="confirmTitle" class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Confirm Decision</h2>
+        <p id="confirmBody" class="font-body text-body-md text-secondary-text" data-design-text-token="body-md"></p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded border border-border bg-white text-primary-text font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+          <button id="applyConfirmBtn" type="button" class="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_KEY = 'foodshare_admin_account';
+    const USER_KEY = 'foodshare_current_user';
+    function safeGet(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const adminAuthGate = document.getElementById('adminAuthGate');
+    const adminPortalShell = document.getElementById('adminPortalShell');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminAuthError = document.getElementById('adminAuthError');
+
+    (function checkAdminSession() {
+      const currentUser = safeGet(USER_KEY);
+      if (currentUser && currentUser.role === 'admin') {
+        adminAuthGate.hidden = true;
+        adminPortalShell.hidden = false;
+      }
+    })();
+
+    adminLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const passkey = document.getElementById('adminPasskey').value.trim();
+      const registeredAdmin = safeGet(ADMIN_KEY);
+
+      if (!email || !passkey) {
+        adminAuthError.textContent = 'Please enter both Admin Email and Passkey.';
+        adminAuthError.hidden = false;
+        return;
+      }
+
+      if (registeredAdmin) {
+        if (email !== registeredAdmin.email || passkey !== registeredAdmin.passkey) {
+          adminAuthError.textContent = 'Access Denied: Only the first registered administrator can access this portal.';
+          adminAuthError.hidden = false;
+          return;
+        }
+        safeSet(USER_KEY, { name: registeredAdmin.name, email: registeredAdmin.email, role: 'admin' });
+      } else {
+        const adminAccount = { name: email.split('@')[0], email, passkey };
+        safeSet(ADMIN_KEY, adminAccount);
+        safeSet(USER_KEY, { name: adminAccount.name, email, role: 'admin' });
+      }
+
+      adminAuthError.hidden = true;
+      adminAuthGate.hidden = true;
+      adminPortalShell.hidden = false;
+    });
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmBody = document.getElementById('confirmBody');
+    const applyConfirmBtn = document.getElementById('applyConfirmBtn');
+    const statusBadge = document.getElementById('status-8904');
+    const adminToast = document.getElementById('adminToast');
+    const adminToastMsg = document.getElementById('adminToastMsg');
+    let pendingAction = '';
+
+    function openConfirm(action, title, body) {
+      pendingAction = action;
+      confirmTitle.textContent = title;
+      confirmBody.textContent = body;
+      confirmModal.hidden = false;
+    }
+
+    document.getElementById('approveBtn').addEventListener('click', () => {
+      openConfirm('approve', 'Approve Medical Request?', 'MED-8904 will be marked Verified, published to the public Fund Donation Dashboard, and its UPI QR page will be enabled.');
+    });
+    document.getElementById('rejectBtn').addEventListener('click', () => {
+      openConfirm('reject', 'Reject Medical Request?', 'MED-8904 will remain hidden from the public dashboard and your remarks will be recorded.');
+    });
+    document.getElementById('reqDocsBtn').addEventListener('click', () => {
+      openConfirm('docs', 'Request Additional Documents?', 'Applicant Kavita Sharma will be notified to upload updated medical documents.');
+    });
+
+    document.getElementById('cancelConfirmBtn').addEventListener('click', () => { confirmModal.hidden = true; });
+    document.getElementById('closeAdminToast').addEventListener('click', () => { adminToast.hidden = true; });
+
+    applyConfirmBtn.addEventListener('click', () => {
+      confirmModal.hidden = true;
+      if (pendingAction === 'approve') {
+        statusBadge.textContent = 'Approved';
+        statusBadge.className = 'px-2.5 py-1 rounded-full bg-light-green text-on-primary-container font-label text-label-sm';
+        adminToastMsg.textContent = 'MED-8904 approved and published to the Medical Fund Donation Dashboard.';
+      } else if (pendingAction === 'reject') {
+        statusBadge.textContent = 'Rejected';
+        statusBadge.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+        adminToastMsg.textContent = 'MED-8904 rejected and kept hidden from public view.';
+      } else {
+        statusBadge.textContent = 'Documents Required';
+        adminToastMsg.textContent = 'Additional documents requested from Kavita Sharma.';
+      }
+      adminToast.hidden = false;
+    });
+  </script>
+
+
+</body></html>

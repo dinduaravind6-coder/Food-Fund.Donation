@@ -1,0 +1,541 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted marker document designating a FoodShare administrator UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "createdAt"]
+    },
+    "AdminLock": {
+      "title": "AdminLock",
+      "description": "Single-document lock recording the first claimed administrator without exposing email PII.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminName": { "type": "string", "maxLength": 120 },
+        "claimedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminName", "claimedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII community member profile document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "userType": {
+          "type": "string",
+          "enum": ["Food Donor", "NGO / Orphanage", "Medical Aid Applicant", "Financial Donor", "Fund / Fund User"]
+        },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 2, "pattern": "^[A-Z]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "userType", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII contact details for a community member.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "verifiedPhone": { "type": "string", "maxLength": 32 },
+        "phoneVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "FoodDonation": {
+      "title": "FoodDonation",
+      "description": "Public surplus food donation listing (PII excluded).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "maxLength": 40 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foodName": { "type": "string", "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Cooked Meals",
+            "Rice and Grains",
+            "Fruits",
+            "Vegetables",
+            "Bakery Items",
+            "Packaged Food",
+            "Other"
+          ]
+        },
+        "quantity": { "type": "number" },
+        "originalQuantity": { "type": "number" },
+        "lastClaimedQuantity": { "type": "number" },
+        "unit": {
+          "type": "string",
+          "enum": ["Meals / Servings", "Kilograms (kg)", "Packets", "Boxes"]
+        },
+        "dietType": { "type": "string", "enum": ["Vegetarian", "Non-Vegetarian", "Vegan"] },
+        "condition": {
+          "type": "string",
+          "enum": ["Freshly Prepared", "Refrigerated", "Sealed / Packaged"]
+        },
+        "preparedAt": { "type": "string", "maxLength": 40 },
+        "expiryAt": { "type": "string", "maxLength": 40 },
+        "expiryLabel": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "locality": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 100 },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 2, "pattern": "^[A-Z]{2}$" },
+        "state": { "type": "string", "maxLength": 100 },
+        "village": { "type": "string", "maxLength": 100 },
+        "mandal": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 100 },
+        "imageDataUrl": { "type": "string", "maxLength": 350000 },
+        "pincode": { "type": "string", "maxLength": 16 },
+        "distanceKm": { "type": "number" },
+        "coordinates": { "type": "string", "maxLength": 64 },
+        "donorDisplayName": { "type": "string", "maxLength": 80 },
+        "imageKey": {
+          "type": "string",
+          "enum": ["cooked_meals", "grains_produce", "bakery_items", "generic"]
+        },
+        "status": { "type": "string", "enum": ["available", "claimed", "collected", "cancelled"] },
+        "claimedByUid": { "type": "string", "maxLength": 128 },
+        "claimedByUids": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "claimedByOrg": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "refCode",
+        "ownerId",
+        "foodName",
+        "category",
+        "quantity",
+        "unit",
+        "dietType",
+        "condition",
+        "preparedAt",
+        "expiryAt",
+        "expiryLabel",
+        "notes",
+        "locality",
+        "pincode",
+        "distanceKm",
+        "coordinates",
+        "donorDisplayName",
+        "imageKey",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FoodDonationPrivateContact": {
+      "title": "FoodDonationPrivateContact",
+      "description": "Isolated donor contact details and street address unlocked for claiming NGO, owner, or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "donorMobile": { "type": "string", "maxLength": 32 },
+        "donorEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "pickupAddress": { "type": "string", "maxLength": 300 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "accountEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "accountPhone": { "type": "string", "maxLength": 32 },
+        "verifiedEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "emailVerificationMethod": { "type": "string", "enum": ["otp", "google"] },
+        "verifiedPhone": { "type": "string", "maxLength": 32 },
+        "phoneVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "donorName", "donorMobile", "donorEmail", "pickupAddress", "updatedAt"]
+    },
+    "MedicalRequest": {
+      "title": "MedicalRequest",
+      "description": "Medical financial assistance request. Unapproved cases remain hidden from public queries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseCode": { "type": "string", "maxLength": 40 },
+        "applicantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Other"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 2, "pattern": "^[A-Z]{2}$" },
+        "condition": { "type": "string", "maxLength": 160 },
+        "conditionCategory": { "type": "string", "enum": ["Surgery", "Oncology", "Dialysis", "Other"] },
+        "hospitalName": { "type": "string", "maxLength": 160 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "treatmentDetails": { "type": "string", "maxLength": 1200 },
+        "assistanceFor": {
+          "type": "string",
+          "enum": ["Surgery", "Hospitalization", "Medicines", "Medical Tests", "Emergency Treatment", "Other"]
+        },
+        "purpose": { "type": "string", "maxLength": 300 },
+        "requestedAmount": { "type": "number" },
+        "estimatedExpenses": { "type": "number" },
+        "raisedAmount": { "type": "number" },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "docs_required", "rejected", "funded", "cancelled"]
+        },
+        "adminRemarks": { "type": "string", "maxLength": 800 },
+        "checklistSealVerified": { "type": "boolean" },
+        "checklistQrMatched": { "type": "boolean" },
+        "verifiedEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "emailVerificationMethod": { "type": "string", "enum": ["otp", "google"] },
+        "verifiedPhone": { "type": "string", "maxLength": 32 },
+        "phoneVerified": { "type": "boolean" },
+        "lastAutoUtr": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "caseCode",
+        "applicantUid",
+        "patientName",
+        "age",
+        "gender",
+        "city",
+        "state",
+        "condition",
+        "conditionCategory",
+        "hospitalName",
+        "doctorName",
+        "treatmentDetails",
+        "assistanceFor",
+        "purpose",
+        "requestedAmount",
+        "estimatedExpenses",
+        "raisedAmount",
+        "upiId",
+        "status",
+        "adminRemarks",
+        "checklistSealVerified",
+        "checklistQrMatched",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MedicalRequestPrivateDocs": {
+      "title": "MedicalRequestPrivateDocs",
+      "description": "Isolated applicant PII and uploaded document metadata visible strictly to the applicant and admins.",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "pincode": { "type": "string", "maxLength": 16 },
+        "medCertFileName": { "type": "string", "maxLength": 200 },
+        "billFileName": { "type": "string", "maxLength": 200 },
+        "supportingFileNames": { "type": "string", "maxLength": 400 },
+        "qrFileName": { "type": "string", "maxLength": 200 },
+        "verifiedEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "emailVerificationMethod": { "type": "string", "enum": ["otp", "google"] },
+        "verifiedPhone": { "type": "string", "maxLength": 32 },
+        "phoneVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicantUid",
+        "phone",
+        "email",
+        "address",
+        "pincode",
+        "medCertFileName",
+        "billFileName",
+        "supportingFileNames",
+        "qrFileName",
+        "updatedAt"
+      ]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "Direct UPI contribution transaction log awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseCode": { "type": "string", "maxLength": 40 },
+        "donorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "donorEmail": { "type": "string", "maxLength": 200 },
+        "donorPhone": { "type": "string", "maxLength": 30 },
+        "amount": { "type": "number" },
+        "utrRef": { "type": "string", "maxLength": 64 },
+        "screenshotName": { "type": "string", "maxLength": 200 },
+        "screenshotDataUrl": { "type": "string", "maxLength": 350000 },
+        "autoVerified": { "type": "boolean" },
+        "verificationMethod": { "type": "string", "enum": ["admin", "screenshot_auto"] },
+        "extractedAmount": { "type": "number" },
+        "extractedUtr": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "extractedRecipientUpi": { "type": "string", "maxLength": 120 },
+        "extractedStatus": { "type": "string", "enum": ["success", "pending", "failed", "unclear"] },
+        "verificationSummary": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requestId",
+        "caseCode",
+        "donorUid",
+        "donorName",
+        "amount",
+        "utrRef",
+        "screenshotName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityRecord": {
+      "title": "ActivityRecord",
+      "description": "Individual account activity history entry covering food and fund donations and receivings (no private contact PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["food", "fund"] },
+        "direction": { "type": "string", "enum": ["donated", "received"] },
+        "type": {
+          "type": "string",
+          "enum": [
+            "food_donated",
+            "food_received",
+            "food_claimed",
+            "food_collected",
+            "food_edited",
+            "food_cancelled",
+            "fund_donated",
+            "fund_requested",
+            "fund_received",
+            "fund_cancelled"
+          ]
+        },
+        "title": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refCode": { "type": "string", "maxLength": 40 },
+        "counterpartyName": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "remainingQuantity": { "type": "number" },
+        "amount": { "type": "number" },
+        "locationLabel": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "ownerName",
+        "category",
+        "direction",
+        "type",
+        "title",
+        "summary",
+        "refId",
+        "refCode",
+        "counterpartyName",
+        "status",
+        "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification delivered to a food donor, claiming receiver, or medical fund requester.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["food", "fund"] },
+        "type": {
+          "type": "string",
+          "enum": [
+            "food_claimed",
+            "food_collected",
+            "food_cancelled",
+            "food_message",
+            "fund_status",
+            "fund_received",
+            "contribution_status"
+          ]
+        },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 400 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refCode": { "type": "string", "maxLength": 40 },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "recipientUid",
+        "actorName",
+        "category",
+        "type",
+        "title",
+        "message",
+        "refId",
+        "refCode",
+        "read",
+        "createdAt"
+      ]
+    },
+    "MedicalSharedDoc": {
+      "title": "MedicalSharedDoc",
+      "description": "Uploaded medical document preview visible to admins and (once approved or funded) to fund donors.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["med_cert", "bill", "supporting", "qr"] },
+        "label": { "type": "string", "maxLength": 120 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp", "application/pdf"] },
+        "dataUrl": { "type": "string", "maxLength": 500000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "docId",
+        "requestId",
+        "applicantUid",
+        "docType",
+        "label",
+        "fileName",
+        "mimeType",
+        "dataUrl",
+        "createdAt"
+      ]
+    },
+    "UsedUtr": {
+      "title": "UsedUtr",
+      "description": "Uniqueness registry preventing the same UPI UTR / transaction reference from being reused across multiple auto-verified contributions.",
+      "type": "object",
+      "properties": {
+        "utrKey": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contributionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["utrKey", "requestId", "contributionId", "donorUid", "amount", "createdAt"]
+    },
+    "FoodMessage": {
+      "title": "FoodMessage",
+      "description": "Private 1-to-1 message between a food donor and a claiming receiver for a specific food donation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "maxLength": 40 },
+        "foodName": { "type": "string", "maxLength": 160 },
+        "donorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "donationId",
+        "refCode",
+        "foodName",
+        "donorUid",
+        "receiverUid",
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": "AdminMember",
+      "description": "Administrator membership markers keyed by Firebase Auth UID."
+    },
+    "/config/adminLock": {
+      "schema": "AdminLock",
+      "description": "Single-admin claim lock without PII."
+    },
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Non-PII community member profiles."
+    },
+    "/users/{uid}/private/contact": {
+      "schema": "UserPrivateContact",
+      "description": "Isolated PII contact details for a community member."
+    },
+    "/foodDonations/{donationId}": {
+      "schema": "FoodDonation",
+      "description": "Public surplus food donation listings."
+    },
+    "/foodDonations/{donationId}/private/contact": {
+      "schema": "FoodDonationPrivateContact",
+      "description": "Private donor phone, email, and complete street address unlocked upon collection request."
+    },
+    "/foodDonations/{donationId}/threads/{receiverUid}/messages/{messageId}": {
+      "schema": "FoodMessage",
+      "description": "Private 1-to-1 real-time messages between the food donor and a specific claiming receiver."
+    },
+    "/medicalRequests/{requestId}": {
+      "schema": "MedicalRequest",
+      "description": "Medical financial assistance requests (publicly readable only when approved or funded)."
+    },
+    "/medicalRequests/{requestId}/private/documents": {
+      "schema": "MedicalRequestPrivateDocs",
+      "description": "Private applicant PII and uploaded medical document metadata."
+    },
+    "/medicalRequests/{requestId}/sharedDocs/{docId}": {
+      "schema": "MedicalSharedDoc",
+      "description": "Uploaded medical document files visible to admins on all statuses and to fund donors once approved or funded."
+    },
+    "/contributions/{contribId}": {
+      "schema": "Contribution",
+      "description": "Direct UPI contribution transaction references verified via screenshot scan or admin audit."
+    },
+    "/usedUtrs/{utrKey}": {
+      "schema": "UsedUtr",
+      "description": "Unique UTR lock documents preventing duplicate payment screenshot reuse."
+    },
+    "/activities/{activityId}": {
+      "schema": "ActivityRecord",
+      "description": "Individual account activity history for food and fund donations and receivings."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "NotificationItem",
+      "description": "Real-time notifications scoped strictly to each recipient user."
+    }
+  }
+}

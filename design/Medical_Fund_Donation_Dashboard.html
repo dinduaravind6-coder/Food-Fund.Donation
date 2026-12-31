@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Fund Donation Dashboard — FoodShare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f3eece86332cf15===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#198754',
+        'dark-green': '#146C43',
+        'light-green': '#EAF7EF',
+        'secondary-orange': '#F59E0B',
+        'secondary-deep': '#A76A00',
+        'light-orange': '#FFF4DF',
+        'background': '#F8FAFC',
+        'white': '#FFFFFF',
+        'primary-text': '#1E293B',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#198754',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF7EF',
+        'on-primary-container': '#00391F',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFF4DF',
+        'on-secondary-container': '#472A00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#A76A00',
+        'on-warning': '#070707',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../public-home/Home.html" onclick="if (document.referrer &amp;&amp; window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-white text-primary-text font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back</span>
+          </a>
+          <a href="../public-home/Home.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <span class="font-headline text-title-lg text-primary-text" data-design-text-token="title-lg">FoodShare</span>
+          </a>
+        </div>
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Fund Module Navigation">
+          <a href="MedicalFundDashboard.html" class="font-label text-label-lg text-on-secondary-container" data-design-text-token="label-lg">Find Donation</a>
+          <a href="../request-fund/RequestFund.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-secondary-container transition-colors duration-state-change" data-design-text-token="label-lg">Fund Request</a>
+        </nav>
+        <a href="../request-fund/RequestFund.html" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Request Medical Aid</a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-10 flex flex-col gap-gutter-xl">
+      <!-- Page Heading -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text text-balance" data-design-text-token="headline-lg">
+            Make a Difference. Support Someone&#39;s Treatment.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-2 max-w-prose" data-design-text-token="body-md">
+            Every medical request listed below has been verified by a FoodShare administrator with hospital estimates and a valid UPI QR code.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-orange text-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          100% Admin-Verified Cases
+        </span>
+      </section>
+
+      <!-- Total Statistics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="bg-white border border-border rounded-md p-5 shadow-sm">
+          <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Approved Cases</p>
+          <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">24</p>
+        </article>
+        <article class="bg-white border border-border rounded-md p-5 shadow-sm">
+          <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Amount Requested</p>
+          <p class="font-headline text-headline-md text-primary-text tabular-nums mt-1" data-design-text-token="headline-md">₹48,50,000</p>
+        </article>
+        <article class="bg-white border border-border rounded-md p-5 shadow-sm">
+          <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Amount Contributed</p>
+          <p class="font-headline text-headline-md text-on-secondary-container tabular-nums mt-1" data-design-text-token="headline-md">₹31,90,000</p>
+        </article>
+        <article class="bg-white border border-border rounded-md p-5 shadow-sm">
+          <p class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Successfully Funded Cases</p>
+          <p class="font-headline text-headline-md text-primary tabular-nums mt-1" data-design-text-token="headline-md">11</p>
+        </article>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="bg-white border border-border rounded-md p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-secondary-text absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="searchPatient" type="search" placeholder="Search by patient name..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        </div>
+        <select id="filterCondition" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <option value="all">All Medical Conditions</option>
+          <option value="Surgery">Surgery</option>
+          <option value="Oncology">Oncology Care</option>
+          <option value="Dialysis">Dialysis &amp; Renal</option>
+        </select>
+        <select id="filterAmount" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <option value="all">Any Required Amount</option>
+          <option value="under2">Under ₹2,00,000</option>
+          <option value="over2">₹2,00,000 &amp; Above</option>
+        </select>
+        <select id="sortCases" class="w-full rounded border border-border bg-white px-3 py-2 font-body text-body-sm text-primary-text focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <option value="priority">Sort by Highest Priority</option>
+          <option value="recent">Sort by Recently Added</option>
+        </select>
+      </section>
+
+      <!-- Verified Medical Assistance Cards -->
+      <section id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Case 1 -->
+        <article class="case-card h-full bg-white border border-border rounded-md p-6 shadow-sm flex flex-col justify-between gap-gutter-md" data-condition="Surgery">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Ramesh Kulkarni</h2>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">KEM Hospital, Parel, Mumbai</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                Verified
+              </span>
+            </header>
+            <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Cardiac Valve Replacement Surgery</p>
+            <span class="inline-block w-fit px-2.5 py-0.5 rounded bg-surface-muted text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Assistance: Surgery</span>
+            <div class="pt-2 flex flex-col gap-gutter-xs">
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 68%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-primary-text font-semibold" data-design-text-token="body-sm">₹1,70,000 received</span>
+                <span class="text-secondary-text" data-design-text-token="body-sm">₹80,000 left</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Requested: ₹2,50,000</p>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-3 border-t border-border">
+            <a href="../qr-donation/QRCodeDonation.html" class="flex-1 text-center px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Donate Now</a>
+            <a href="../qr-donation/QRCodeDonation.html" class="px-4 py-2.5 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+          </footer>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-card h-full bg-white border border-border rounded-md p-6 shadow-sm flex flex-col justify-between gap-gutter-md" data-condition="Oncology">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Meena Devi</h2>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">AIIMS, Ansari Nagar, New Delhi</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                Verified
+              </span>
+            </header>
+            <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Pediatric Oncology Chemotherapy Cycle</p>
+            <span class="inline-block w-fit px-2.5 py-0.5 rounded bg-surface-muted text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Assistance: Hospitalization</span>
+            <div class="pt-2 flex flex-col gap-gutter-xs">
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 45%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-primary-text font-semibold" data-design-text-token="body-sm">₹81,000 received</span>
+                <span class="text-secondary-text" data-design-text-token="body-sm">₹99,000 left</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Requested: ₹1,80,000</p>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-3 border-t border-border">
+            <a href="../qr-donation/QRCodeDonation.html" class="flex-1 text-center px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Donate Now</a>
+            <a href="../qr-donation/QRCodeDonation.html" class="px-4 py-2.5 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+          </footer>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case-card h-full bg-white border border-border rounded-md p-6 shadow-sm flex flex-col justify-between gap-gutter-md" data-condition="Dialysis">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Suresh Babu</h2>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">Apollo Speciality, Chennai</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-orange text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                Verified
+              </span>
+            </header>
+            <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Emergency Dialysis &amp; Renal Care</p>
+            <span class="inline-block w-fit px-2.5 py-0.5 rounded bg-surface-muted text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Assistance: Emergency Treatment</span>
+            <div class="pt-2 flex flex-col gap-gutter-xs">
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 82%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-primary-text font-semibold" data-design-text-token="body-sm">₹1,23,000 received</span>
+                <span class="text-secondary-text" data-design-text-token="body-sm">₹27,000 left</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Requested: ₹1,50,000</p>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-3 border-t border-border">
+            <a href="../qr-donation/QRCodeDonation.html" class="flex-1 text-center px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-orange transition-colors duration-state-change" data-design-text-token="label-lg">Donate Now</a>
+            <a href="../qr-donation/QRCodeDonation.html" class="px-4 py-2.5 rounded bg-white border border-border text-primary-text font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const searchPatient = document.getElementById('searchPatient');
+    const filterCondition = document.getElementById('filterCondition');
+    const caseCards = Array.from(document.querySelectorAll('.case-card'));
+
+    function filterCases() {
+      const q = searchPatient.value.toLowerCase();
+      const cond = filterCondition.value;
+      caseCards.forEach((c) => {
+        const matchText = c.textContent.toLowerCase().includes(q);
+        const matchCond = cond === 'all' || c.dataset.condition === cond;
+        c.hidden = !(matchText && matchCond);
+      });
+    }
+    searchPatient.addEventListener('input', filterCases);
+    filterCondition.addEventListener('change', filterCases);
+  </script>
+
+
+</body></html>

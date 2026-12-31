@@ -1,0 +1,6 @@
+{
+  "name": "FoodShare",
+  "description": "Connecting communities to rescue surplus food for NGOs and fund administrator-verified medical assistance cases via direct UPI QR donations.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
